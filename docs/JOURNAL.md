@@ -1,0 +1,16 @@
+# Journal
+
+## 2026-11-16
+- Created master repo (git init here; parent WorkSpace repo was the old root), RULES.md, MEMORY.md, PLAN, agents.
+- Shortlisted AI-security repos. Found a git identity mismatch; paused before any public action.
+- Owner confirmed identity = secretjod; set repo-local git user.name. Waiting on GitHub re-auth + commit email.
+- GitHub connector now secretJod; set repo-local commit email to secretJod noreply.
+
+## 2026-11-17
+- Set global git identity to secretJod noreply (owner request).
+- garak: saturated (3 self-found bugs already had PRs) → notes in contributions/garak/NOTES.md.
+- Switched to microsoft/PyRIT. Found + reproduced: Atbash/Caesar descriptions omit digit mapping.
+  Write-up + issue draft in contributions/pyrit/01-cipher-descriptions-digits/. Awaiting owner OK to file.
+- PyRIT #01 fix + tests done locally (branch fix/cipher-descriptions-digits, fix.patch). 3173 converter tests pass; 1 pre-existing failure on main.
+- Connector 403 on issue create + fork (read-only for third-party repos). Installed gh 2.62.0 in .tools/gh; needs owner login with GH_CONFIG_DIR=.tools/gh-config. Converter fuzz found nothing new.
+- gh logged in as secretJod. Filed PyRIT issue #4363 and PR #4364 (fork secretJod/PyRIT, branch fix/cipher-descriptions-digits).

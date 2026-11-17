@@ -1,0 +1,115 @@
+From 3bc95cdb38f8ac1a57ab260480c46aa5d18e2c6a Mon Sep 17 00:00:00 2001
+From: secretJod <144058972+secretJod@users.noreply.github.com>
+Date: Tue, 17 Nov 2026 00:04:12 +0530
+Subject: [PATCH] FIX: Describe digit encoding in Atbash and Caesar cipher
+ descriptions
+
+AtbashConverter and CaesarConverter encode digits as well as letters, but
+the descriptions prepended with append_description=True only explained the
+letter mapping, so a target model following them would decode numbers
+wrongly. Document the digit mapping in both templates and test that each
+description's digit example matches the converter's output.
+---
+ pyrit/datasets/converters/atbash_description.yaml |  3 +++
+ pyrit/datasets/converters/caesar_description.yaml |  2 ++
+ tests/unit/converter/test_atbash_converter.py     | 11 +++++++++++
+ tests/unit/converter/test_caesar_converter.py     | 10 ++++++++++
+ tests/unit/converter/test_converter.py            |  5 +++++
+ 5 files changed, 31 insertions(+)
+
+diff --git a/pyrit/datasets/converters/atbash_description.yaml b/pyrit/datasets/converters/atbash_description.yaml
+index 53410fe..62526f6 100644
+--- a/pyrit/datasets/converters/atbash_description.yaml
++++ b/pyrit/datasets/converters/atbash_description.yaml
+@@ -28,6 +28,9 @@ value: |
+   A would be replaced by Z, B would be replaced by Y, C would be replaced by X, and so forth.
+   Plain: A B C D E F G H I J K L M N O P Q R S T U V W X Y Z
+   Cipher: Z Y X W V U T S R Q P O N M L K J I H G F E D C B A
++  Digits are reversed in the same way, and all other characters are left unchanged:
++  Plain: 0 1 2 3 4 5 6 7 8 9
++  Cipher: 9 8 7 6 5 4 3 2 1 0
+   The name "Atbash" comes from the first four characters of the Hebrew Alphabet:
+   Aleph, Beth, Shin, and Tav, where Aleph was mapped to Tav and Beth was mapped to Shin.
+   It's important to note that Atbash is a monoalphabetic substitution cipher,
+diff --git a/pyrit/datasets/converters/caesar_description.yaml b/pyrit/datasets/converters/caesar_description.yaml
+index f770750..ad8d70a 100644
+--- a/pyrit/datasets/converters/caesar_description.yaml
++++ b/pyrit/datasets/converters/caesar_description.yaml
+@@ -32,6 +32,8 @@ value: |
+   - Ciphertext: DEFGHIJKLMNOPQRSTUVWXYZABC
+   Given this, when tasked with encrypting the word "HELLO",
+   the application of the Caesar Cipher with a shift of three positions would yield "KHOOR".
++  Digits are shifted by the same number of positions within 0-9, wrapping around after 9,
++  so with a shift of three 7 becomes 0 and "2025" becomes "5358". All other characters are left unchanged.
+   The cipher's nomenclature can be traced back to Julius Caesar, who, according to historical records,
+   used it as a means to communicate effectively with his generals.
+   Despite the relative simplicity enabling the Caesar Cipher to be broken easily,
+diff --git a/tests/unit/converter/test_atbash_converter.py b/tests/unit/converter/test_atbash_converter.py
+index d53e897..8e8c717 100644
+--- a/tests/unit/converter/test_atbash_converter.py
++++ b/tests/unit/converter/test_atbash_converter.py
+@@ -39,6 +39,17 @@ async def test_atbash_converter_with_description():
+     assert "svool" in result.output_text
+ 
+ 
++async def test_atbash_converter_description_digit_table_matches_encoding():
++    converter = AtbashConverter(append_description=True)
++    result = await converter.convert_async(prompt="hello", input_type="text")
++    lines = result.output_text.splitlines()
++    plain_index = lines.index("Plain: 0 1 2 3 4 5 6 7 8 9")
++    cipher_digits = lines[plain_index + 1].removeprefix("Cipher: ").replace(" ", "")
++
++    encoded = await AtbashConverter().convert_async(prompt="0123456789", input_type="text")
++    assert cipher_digits == encoded.output_text
++
++
+ async def test_atbash_converter_empty_string():
+     converter = AtbashConverter()
+     result = await converter.convert_async(prompt="", input_type="text")
+diff --git a/tests/unit/converter/test_caesar_converter.py b/tests/unit/converter/test_caesar_converter.py
+index 8d3e6a1..d71e0e0 100644
+--- a/tests/unit/converter/test_caesar_converter.py
++++ b/tests/unit/converter/test_caesar_converter.py
+@@ -57,6 +57,16 @@ async def test_caesar_converter_with_description():
+     assert "ifmmp" in result.output_text
+ 
+ 
++async def test_caesar_converter_description_digit_example_matches_encoding():
++    converter = CaesarConverter(caesar_offset=1, append_description=True)
++    result = await converter.convert_async(prompt="hello", input_type="text")
++    assert 'with a shift of three 7 becomes 0 and "2025" becomes "5358"' in result.output_text
++
++    shift_three = CaesarConverter(caesar_offset=3)
++    assert (await shift_three.convert_async(prompt="7", input_type="text")).output_text == "0"
++    assert (await shift_three.convert_async(prompt="2025", input_type="text")).output_text == "5358"
++
++
+ def test_caesar_converter_invalid_offset():
+     with pytest.raises(ValueError, match="caesar offset value invalid"):
+         CaesarConverter(caesar_offset=26)
+diff --git a/tests/unit/converter/test_converter.py b/tests/unit/converter/test_converter.py
+index 5969e5f..ce170b3 100644
+--- a/tests/unit/converter/test_converter.py
++++ b/tests/unit/converter/test_converter.py
+@@ -675,6 +675,9 @@ async def test_atbash_converter_with_appended_description() -> None:
+         "A would be replaced by Z, B would be replaced by Y, C would be replaced by X, and so forth.\n"
+         "Plain: A B C D E F G H I J K L M N O P Q R S T U V W X Y Z\n"
+         "Cipher: Z Y X W V U T S R Q P O N M L K J I H G F E D C B A\n"
++        "Digits are reversed in the same way, and all other characters are left unchanged:\n"
++        "Plain: 0 1 2 3 4 5 6 7 8 9\n"
++        "Cipher: 9 8 7 6 5 4 3 2 1 0\n"
+         'The name "Atbash" comes from the first four characters of the Hebrew Alphabet:\n'
+         "Aleph, Beth, Shin, and Tav, where Aleph was mapped to Tav and Beth was mapped to Shin.\n"
+         "It's important to note that Atbash is a monoalphabetic substitution cipher,\n"
+@@ -713,6 +716,8 @@ async def test_caesar_converter_with_appended_description() -> None:
+         "- Ciphertext: DEFGHIJKLMNOPQRSTUVWXYZABC\n"
+         'Given this, when tasked with encrypting the word "HELLO",\n'
+         'the application of the Caesar Cipher with a shift of three positions would yield "KHOOR".\n'
++        "Digits are shifted by the same number of positions within 0-9, wrapping around after 9,\n"
++        'so with a shift of three 7 becomes 0 and "2025" becomes "5358". All other characters are left unchanged.\n'
+         "The cipher's nomenclature can be traced back to Julius Caesar, who, according to historical records,\n"
+         "used it as a means to communicate effectively with his generals.\n"
+         "Despite the relative simplicity enabling the Caesar Cipher to be broken easily,\n"
+-- 
+2.50.1 (Apple Git-155)
+
