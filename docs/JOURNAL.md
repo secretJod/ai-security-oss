@@ -14,3 +14,9 @@
 - PyRIT #01 fix + tests done locally (branch fix/cipher-descriptions-digits, fix.patch). 3173 converter tests pass; 1 pre-existing failure on main.
 - Connector 403 on issue create + fork (read-only for third-party repos). Installed gh 2.62.0 in .tools/gh; needs owner login with GH_CONFIG_DIR=.tools/gh-config. Converter fuzz found nothing new.
 - gh logged in as secretJod. Filed PyRIT issue #4363 and PR #4364 (fork secretJod/PyRIT, branch fix/cipher-descriptions-digits).
+
+## 2026-11-18
+- PyRIT #4364: open, CLA reply pending from owner.
+- Compared AI-security repos by backlog vs. recent external merges; picked msoedov/agentic_security.
+- Found + fixed: PIIDetector misses credit cards followed by CVV/expiry (greedy candidate regex). PR #386.
+  Needed Python 3.15 → newer uv in .tools/uvtool, Python in .tools/uv-python.

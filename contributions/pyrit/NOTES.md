@@ -15,3 +15,4 @@
 - good-first-issue: only #511 (parent epic). help-wanted unassigned: #3871 (has PR #3935), #3753 (deep replay-contract change; prior PR closed) → skip.
 - Morse description vs converter: consistent.
 - Fuzzed ~60 no-arg text converters with edge inputs (.run/fuzz_converters.py): only intentional, well-messaged ValueErrors. Simple converters are well hardened → look at scorers / prompt targets next.
+- 2026-11-18: #4238 (SequentialAttack) already has two contributors waiting on maintainers; PyRIT is crowded like garak. Moved #02 to agentic_security.
