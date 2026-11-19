@@ -64,7 +64,10 @@ Branch `fix/cipher-descriptions-digits` in `.tools/clones/pyrit`, patch saved as
 - `ruff check` + `ruff format --check` clean.
 
 ## 6. Review & outcome
-_pending_
+- Owner signed the Microsoft CLA.
+- Copilot review: new async tests should use the `_async` suffix and `-> None`.
+- Maintainer jbolor21 renamed the Atbash test and merged main into the branch. I renamed the Caesar test to match (dc5e36a).
+- Status: open, maintainer engaged.
 
 ---
 

@@ -9,4 +9,4 @@
 ## Contributions
 | # | Title | PR | Status |
 |---|---|---|---|
-| 01 | PII detector misses cards followed by CVV/expiry | [#386](https://github.com/msoedov/agentic_security/pull/386) | open |
+| 01 | PII detector misses cards followed by CVV/expiry | [#386](https://github.com/msoedov/agentic_security/pull/386) | **merged** |

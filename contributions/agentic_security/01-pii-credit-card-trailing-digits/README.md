@@ -4,7 +4,7 @@
 |---|---|
 | Upstream | https://github.com/msoedov/agentic_security (LLM vulnerability scanner, ~2k★) |
 | Issue | none (small, self-contained fix; repo merges direct PRs) |
-| PR | https://github.com/msoedov/agentic_security/pull/386 (open) |
+| PR | https://github.com/msoedov/agentic_security/pull/386 (**merged** 2026-11-18, approved by maintainer: "Thx for the patch!") |
 | Area | `agentic_security/refusal_classifier/pii_detector.py` |
 
 ## 1. Problem
@@ -44,4 +44,4 @@ the candidate (17–19 digits), Luhn fails, and `finditer` never goes back to tr
   I replaced it with a verified non-passing one.
 
 ## 6. Review & outcome
-_pending_
+Merged without change requests. The maintainer approved and merged within a day.

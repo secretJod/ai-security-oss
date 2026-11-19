@@ -20,3 +20,4 @@
 - Compared AI-security repos by backlog vs. recent external merges; picked msoedov/agentic_security.
 - Found + fixed: PIIDetector misses credit cards followed by CVV/expiry (greedy candidate regex). PR #386.
   Needed Python 3.15 → newer uv in .tools/uvtool, Python in .tools/uv-python.
+- 2026-11-19: agentic_security #386 MERGED. PyRIT #4364: CLA signed, maintainer jbolor21 updated branch; pushed Caesar test rename (dc5e36a).
