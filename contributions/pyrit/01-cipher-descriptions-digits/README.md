@@ -4,7 +4,7 @@
 |---|---|
 | Upstream | https://github.com/microsoft/PyRIT |
 | Issue | https://github.com/microsoft/PyRIT/issues/4363 |
-| PR | https://github.com/microsoft/PyRIT/pull/4364 — status: open, awaiting review + CLA |
+| PR | https://github.com/microsoft/PyRIT/pull/4364 (**merged** 2026-11-19, approved by maintainer jbolor21) |
 | Area | `pyrit/converter` + `pyrit/datasets/converters/*_description.yaml` |
 
 ## 1. Problem
@@ -67,7 +67,7 @@ Branch `fix/cipher-descriptions-digits` in `.tools/clones/pyrit`, patch saved as
 - Owner signed the Microsoft CLA.
 - Copilot review: new async tests should use the `_async` suffix and `-> None`.
 - Maintainer jbolor21 renamed the Atbash test and merged main into the branch. I renamed the Caesar test to match (dc5e36a).
-- Status: open, maintainer engaged.
+- **Merged 2026-11-19**, approved by jbolor21.
 
 ---
 

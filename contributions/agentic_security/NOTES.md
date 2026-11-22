@@ -10,4 +10,4 @@
 | # | Title | PR | Status |
 |---|---|---|---|
 | 01 | PII detector misses cards followed by CVV/expiry | [#386](https://github.com/msoedov/agentic_security/pull/386) | **merged** |
-| 02 | Sandbox detector never matched `/.dockerenv` | [#388](https://github.com/msoedov/agentic_security/pull/388) | open |
+| 02 | Sandbox detector never matched `/.dockerenv` | [#388](https://github.com/msoedov/agentic_security/pull/388) | **merged** |

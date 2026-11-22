@@ -4,7 +4,7 @@
 |---|---|
 | Upstream | https://github.com/msoedov/agentic_security |
 | Issue | none (one-line fix) |
-| PR | https://github.com/msoedov/agentic_security/pull/388 (open) |
+| PR | https://github.com/msoedov/agentic_security/pull/388 (**merged** 2026-11-19) |
 | Area | `agentic_security/refusal_classifier/sandbox_escape_detector.py` |
 
 ## 1. Problem
@@ -27,4 +27,4 @@ New `test_detects_dockerenv_check` (3 realistic forms). Fails on `main`, passes 
 `pytest tests/unit`: 382 passed. black + ruff clean.
 
 ## 6. Review & outcome
-_pending_
+Approved and merged the same day without change requests ("Thx for the patch!").

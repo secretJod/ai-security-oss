@@ -22,3 +22,8 @@
   Needed Python 3.15 → newer uv in .tools/uvtool, Python in .tools/uv-python.
 - 2026-11-19: agentic_security #386 MERGED. PyRIT #4364: CLA signed, maintainer jbolor21 updated branch; pushed Caesar test rename (dc5e36a).
 - Found + fixed: SandboxEscapeDetector '/\.dockerenv' never matched realistic text. PR #388.
+
+## 2026-11-22
+- All merged: PyRIT #4364 (Nov 19), agentic_security #386 (Nov 18), #388 (Nov 19).
+- Wrote README.md (portfolio front page) and docs/STORY.md (full narrative).
+- Launched scout agent for #04 in a third repo.
