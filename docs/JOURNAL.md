@@ -27,3 +27,4 @@
 - All merged: PyRIT #4364 (Nov 19), agentic_security #386 (Nov 18), #388 (Nov 19).
 - Wrote README.md (portfolio front page) and docs/STORY.md (full narrative).
 - Launched scout agent for #04 in a third repo.
+- Scout agent found NeMo Guardrails off-by-one in prefix/suffix perplexity windows; verified, fix + test ready locally (DCO-signed). Repo policy: human must open issue; draft in ISSUE.md.

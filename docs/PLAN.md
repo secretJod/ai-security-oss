@@ -19,6 +19,6 @@ Build a credible AI-security OSS footprint: merged PRs in recognized projects + 
 - [x] #02 → agentic_security PR #386 (PII credit-card detection)
 - [x] PyRIT #4364, agentic_security #386 and #388 all merged
 - [x] #03 → agentic_security PR #388 (/.dockerenv regex)
-- [ ] #04: new repo for diversity (scout agent running 2026-11-22)
+- [ ] #04 NeMo Guardrails: OWNER posts issue by hand (contributions/nemo-guardrails/01-*/ISSUE.md) → wait for assignment → full test run → PR (DCO, no AI co-author)
 - [ ] Create public master repo on secretJod (name needed)
 - [ ] Set up garak dev env in .tools/clones/garak with .venv, run test suite

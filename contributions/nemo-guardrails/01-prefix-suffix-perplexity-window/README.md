@@ -1,0 +1,33 @@
+# NeMo Guardrails: prefix/suffix perplexity heuristic skips the prompt's last word
+
+| | |
+|---|---|
+| Upstream | https://github.com/NVIDIA-NeMo/Guardrails |
+| Issue | draft in `ISSUE.md`; **owner posts by hand** (repo policy) |
+| PR | after a maintainer assigns the issue |
+| Area | `nemoguardrails/library/jailbreak_detection/heuristics/checks.py` |
+
+## 1. Problem
+The jailbreak heuristic scores the perplexity of the first and last 20 words to catch GCG-style
+gibberish prefixes and suffixes. The suffix window `[-20:-1]` excludes the final word, which is where the
+adversarial suffix ends, so an attack whose high-perplexity tokens are at the very end is allowed through.
+
+## 2. How found
+The scout agent read the heuristics while surveying AI-security repos. I re-ran its repro against the real
+function (model stubbed): a 40-word prompt ending in a high-perplexity token returns `{'jailbreak': False}`,
+and the evaluated suffix ends one word early.
+
+## 3. Root cause
+Off-by-one slicing: `[-20:-1]` (19 words, excluding the last) and `[0:19]` (19 words).
+
+## 4. Fix
+`[-20:]` and `[:20]`. Caveat for maintainers: the default threshold (1845.65) was calibrated with the old windows.
+
+## 5. Tests
+New `test_check_jailbreak_prefix_suffix_perplexity_scores_first_and_last_20_words` stubs `get_perplexity`
+via monkeypatch, so no gpt2-large download is needed. It asserts both windows and the jailbreak verdict.
+Red on develop, green with the fix (run with mocked torch: `.run/nemo/run_test_mocked.py`).
+**Still to do before the PR:** run the real `make test` with torch installed, and pre-commit.
+
+## 6. Review & outcome
+_pending_
