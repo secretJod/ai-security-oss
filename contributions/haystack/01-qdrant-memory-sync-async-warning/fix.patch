@@ -1,0 +1,98 @@
+From ba6a9691f77573810ebd6444f32f408d331838a8 Mon Sep 17 00:00:00 2001
+From: secretJod <144058972+secretJod@users.noreply.github.com>
+Date: Tue, 24 Nov 2026 22:46:00 +0530
+Subject: [PATCH] fix: Qdrant - warn when :memory: store is used with both sync
+ and async clients
+
+---
+ .../document_stores/qdrant/document_store.py  | 16 +++++++++++-
+ .../qdrant/tests/test_document_store_async.py | 25 +++++++++++++++++++
+ 2 files changed, 40 insertions(+), 1 deletion(-)
+
+diff --git a/integrations/qdrant/src/haystack_integrations/document_stores/qdrant/document_store.py b/integrations/qdrant/src/haystack_integrations/document_stores/qdrant/document_store.py
+index 9dc1dd3..3588313 100644
+--- a/integrations/qdrant/src/haystack_integrations/document_stores/qdrant/document_store.py
++++ b/integrations/qdrant/src/haystack_integrations/document_stores/qdrant/document_store.py
+@@ -163,7 +163,8 @@ class QdrantDocumentStore:
+         Initializes a QdrantDocumentStore.
+ 
+         :param location:
+-            If `":memory:"` - use in-memory Qdrant instance.
++            If `":memory:"` - use in-memory Qdrant instance. The sync and async clients each get their own
++            in-memory storage, so do not mix sync and async methods on the same store.
+             If `str` - use it as a URL parameter.
+             If `None` - use default values for host and port.
+         :param url:
+@@ -312,6 +313,7 @@ class QdrantDocumentStore:
+             client_params = self._prepare_client_params()
+             # This step adds the api-key and User-Agent to metadata
+             self._client = qdrant_client.QdrantClient(**client_params)
++            self._warn_if_in_memory_clients_diverge()
+             # Make sure the collection is properly set up
+             self._set_up_collection(
+                 self.index,
+@@ -324,6 +326,17 @@ class QdrantDocumentStore:
+                 self.payload_fields_to_index,
+             )
+ 
++    def _warn_if_in_memory_clients_diverge(self) -> None:
++        # With location=":memory:" the sync and async clients each get their own in-memory store,
++        # so documents written through one are not visible through the other.
++        if self.location == ":memory:" and self._client is not None and self._async_client is not None:
++            logger.warning(
++                "QdrantDocumentStore is using location=':memory:' with both the sync and async clients. "
++                "Each client has its own separate in-memory storage, so documents written with sync methods "
++                "are not visible to async methods and vice versa. Use only sync or only async methods, "
++                "or connect to a Qdrant server with `url` or `host`."
++            )
++
+     async def _initialize_async_client(self) -> None:
+         """
+         Returns the asynchronous Qdrant client, initializing it if necessary.
+@@ -333,6 +346,7 @@ class QdrantDocumentStore:
+             self._async_client = qdrant_client.AsyncQdrantClient(
+                 **client_params,
+             )
++            self._warn_if_in_memory_clients_diverge()
+             await self._set_up_collection_async(
+                 self.index,
+                 self.embedding_dim,
+diff --git a/integrations/qdrant/tests/test_document_store_async.py b/integrations/qdrant/tests/test_document_store_async.py
+index 5b1b853..cd90198 100644
+--- a/integrations/qdrant/tests/test_document_store_async.py
++++ b/integrations/qdrant/tests/test_document_store_async.py
+@@ -296,6 +296,31 @@ class TestQdrantDocumentStoreAsyncUnit:
+         progress_bar = mock_tqdm.return_value.__enter__.return_value
+         assert [c.args[0] for c in progress_bar.update.call_args_list] == [2, 1]
+ 
++    async def test_in_memory_warns_when_sync_and_async_clients_are_both_used(self, caplog):
++        store = QdrantDocumentStore(location=":memory:", embedding_dim=2, progress_bar=False)
++        await store.write_documents_async([Document(id="a", content="hi", embedding=[1.0, 0.0])])
++        assert "own separate in-memory storage" not in caplog.text
++
++        store.count_documents()
++        assert caplog.text.count("own separate in-memory storage") == 1
++
++        store.count_documents()
++        await store.count_documents_async()
++        assert caplog.text.count("own separate in-memory storage") == 1
++
++    async def test_in_memory_warns_when_async_client_created_after_sync(self, caplog):
++        store = QdrantDocumentStore(location=":memory:", embedding_dim=2, progress_bar=False)
++        store.count_documents()
++        await store.count_documents_async()
++        assert caplog.text.count("own separate in-memory storage") == 1
++
++    async def test_in_memory_no_warning_with_single_client(self, caplog):
++        sync_store = QdrantDocumentStore(location=":memory:", index="sync_only", embedding_dim=2)
++        sync_store.count_documents()
++        async_store = QdrantDocumentStore(location=":memory:", index="async_only", embedding_dim=2)
++        await async_store.count_documents_async()
++        assert "own separate in-memory storage" not in caplog.text
++
+ 
+ @pytest.mark.integration
+ @pytest.mark.asyncio
+-- 
+2.50.1 (Apple Git-155)
+
