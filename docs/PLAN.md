@@ -22,3 +22,6 @@ Build a credible AI-security OSS footprint: merged PRs in recognized projects + 
 - [ ] #04 NeMo Guardrails: OWNER posts issue by hand (contributions/nemo-guardrails/01-*/ISSUE.md) → wait for assignment → full test run → PR (DCO, no AI co-author)
 - [ ] Create public master repo on secretJod (name needed)
 - [ ] Set up garak dev env in .tools/clones/garak with .venv, run test suite
+
+## Scope update (2026-11-24)
+The owner widened the scope beyond AI security to include AI/LLM software engineering (frameworks, inference, agents, eval tooling), guardrails, and general dev tooling. AI security stays the core theme; the other areas add breadth.
