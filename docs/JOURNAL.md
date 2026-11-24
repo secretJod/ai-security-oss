@@ -32,3 +32,8 @@
 ## 2026-11-23: picked multi-day contribution
 - The scout ranked PyRIT #4075 (garak BadCharacters scenario) first, #3929 (malwaregen) as fallback, #4177 (FLRT) as too big.
 - I re-checked #4075: open, unassigned, no PR. Wrote the claim comment and a 3-day plan in contributions/pyrit/02-garak-bad-characters/PLAN.md.
+
+## 2026-11-24: broader scout (AI SDE, guardrails, dev tools)
+- I checked 20+ repos for outside-merge rates. These are effectively closed to outsiders: openai-agents (collaborators only), litellm, fastmcp, MCP sdk, instructor, pydantic-ai. These require assignment first: smolagents and inspect_ai. lm-eval and outlines are saturated.
+- Best open item: deepset-ai/haystack-core-integrations #4271 (Qdrant `:memory:` sync/async clients silently diverge). The maintainer agreed a warning is the fix. Reproduced it, and re-checked that it is unclaimed on 11-24.
+- Multi-day slot: hunt for our own bug in UK AISI inspect_ai (issue → `accepted` label → PR), or PyRIT #4075.
