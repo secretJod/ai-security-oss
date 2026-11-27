@@ -37,3 +37,8 @@
 - I checked 20+ repos for outside-merge rates. These are effectively closed to outsiders: openai-agents (collaborators only), litellm, fastmcp, MCP sdk, instructor, pydantic-ai. These require assignment first: smolagents and inspect_ai. lm-eval and outlines are saturated.
 - Best open item: deepset-ai/haystack-core-integrations #4271 (Qdrant `:memory:` sync/async clients silently diverge). The maintainer agreed a warning is the fix. Reproduced it, and re-checked that it is unclaimed on 11-24.
 - Multi-day slot: hunt for our own bug in UK AISI inspect_ai (issue → `accepted` label → PR), or PyRIT #4075.
+
+## 2026-11-28: built mcp-sentinel (own project)
+- New project at `mcp-sentinel/`, its own git repo (ignored by master): an offline scanner for MCP tool poisoning, shadowing, exfiltration params and rug pulls (lockfile), with text/JSON/SARIF output and a CLI.
+- Built by the lead (core) plus a 5-agent team defined in `mcp-sentinel/.claude/agents/`: detector-text, detector-structural, redteam-qa, docs-writer, reviewer. The agents found 9 core bugs and the reviewer found 3 more; all fixed with tests. Result: 229 tests, ruff clean, Python 3.10 to 3.14.
+- Created github.com/secretJod/mcp-sentinel (public, with topics). The first push was rejected because the gh token lacks the `workflow` scope; the owner needs to run `gh auth refresh -s workflow`.
