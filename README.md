@@ -8,6 +8,7 @@ reproduced against the project's own code, fixed with tests, and reviewed and me
 | 1 | [microsoft/PyRIT](https://github.com/microsoft/PyRIT) (Microsoft AI Red Team) | Atbash/Caesar cipher instructions sent to the target model didn't explain how digits are encoded, so numbers in cipher attacks were decoded wrongly | [#4364](https://github.com/microsoft/PyRIT/pull/4364) | ✅ merged |
 | 2 | [msoedov/agentic_security](https://github.com/msoedov/agentic_security) (LLM vulnerability scanner) | PII leak detector missed credit card numbers followed by a CVV or expiry date | [#386](https://github.com/msoedov/agentic_security/pull/386) | ✅ merged |
 | 3 | [msoedov/agentic_security](https://github.com/msoedov/agentic_security) | Container-escape detector never matched `/.dockerenv` checks because of a misplaced regex word boundary | [#388](https://github.com/msoedov/agentic_security/pull/388) | ✅ merged |
+| 4 | [dpkp/kafka-python](https://github.com/dpkp/kafka-python) (Python Kafka client) | A trailing comma in `bootstrap_servers` silently added a localhost:9092 bootstrap broker | [#3215](https://github.com/dpkp/kafka-python/pull/3215) | 🟡 open |
 
 ## My own project
 

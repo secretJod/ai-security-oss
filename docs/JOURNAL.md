@@ -49,3 +49,6 @@
 - PyRIT #4075 and #3929: both now assigned to their authors, who have open PRs (#4710/#4711, #4658).
 - Scrubbed the previous account's name and email, and the employer name, from the master repo history (filter-branch), then published it at github.com/secretJod/ai-security-oss.
 - Lesson: in this market, claim within hours of verifying, or find bugs ourselves and file them (that's how the merged work happened).
+
+## 2026-11-29: kafka-python #3215
+- Scouted the Kafka/RabbitMQ Python clients by outside-merge rate and picked kafka-python. Found that an empty bootstrap entry becomes localhost:9092. Verified it, wrote a red/green test, full suite 2764 passing, and opened PR #3215 the same day.
