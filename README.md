@@ -9,6 +9,10 @@ reproduced against the project's own code, fixed with tests, and reviewed and me
 | 2 | [msoedov/agentic_security](https://github.com/msoedov/agentic_security) (LLM vulnerability scanner) | PII leak detector missed credit card numbers followed by a CVV or expiry date | [#386](https://github.com/msoedov/agentic_security/pull/386) | ✅ merged |
 | 3 | [msoedov/agentic_security](https://github.com/msoedov/agentic_security) | Container-escape detector never matched `/.dockerenv` checks because of a misplaced regex word boundary | [#388](https://github.com/msoedov/agentic_security/pull/388) | ✅ merged |
 
+## My own project
+
+**[mcp-sentinel](https://github.com/secretJod/mcp-sentinel):** an offline scanner for MCP tool-poisoning attacks: hidden instructions, invisible Unicode, tool shadowing, data-exfiltration parameters and rug pulls. It outputs text, JSON or SARIF for CI and has 229 tests.
+
 ## How I work
 
 1. **Find real bugs.** I read detectors, parsers and attack converters, then try edge cases against the real code.

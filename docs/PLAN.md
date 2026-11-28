@@ -27,4 +27,4 @@ Build a credible AI-security OSS footprint: merged PRs in recognized projects + 
 The owner widened the scope beyond AI security to include AI/LLM software engineering (frameworks, inference, agents, eval tooling), guardrails, and general dev tooling. AI security stays the core theme; the other areas add breadth.
 
 ## Own projects
-- mcp-sentinel: repo created; push pending `workflow` scope. Next: v0.1.0 release tag, an "MCP tool-poisoning" write-up, and a link from the portfolio README.
+- mcp-sentinel: repo created; pushed, CI green, v0.1.0 released. Next: v0.1.0 release tag, an "MCP tool-poisoning" write-up, and a link from the portfolio README.
