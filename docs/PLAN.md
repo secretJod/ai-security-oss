@@ -28,3 +28,8 @@ The owner widened the scope beyond AI security to include AI/LLM software engine
 
 ## Own projects
 - mcp-sentinel: repo created; pushed, CI green, v0.1.0 released. Next: v0.1.0 release tag, an "MCP tool-poisoning" write-up, and a link from the portfolio README.
+
+## Next (2026-11-29)
+1. NeMo issue: the owner posts it by hand; then PR.
+2. Find our own bugs by reading code (the method that got 3 merges): inspect_ai, huggingface_hub, haystack-core-integrations. Claim or file the same day.
+3. mcp-sentinel v0.2: catch split-field instructions; a `discover` command that reads Claude/Cursor configs.

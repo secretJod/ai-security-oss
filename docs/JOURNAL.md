@@ -43,3 +43,9 @@
 - Built by the lead (core) plus a 5-agent team defined in `mcp-sentinel/.claude/agents/`: detector-text, detector-structural, redteam-qa, docs-writer, reviewer. The agents found 9 core bugs and the reviewer found 3 more; all fixed with tests. Result: 229 tests, ruff clean, Python 3.10 to 3.14.
 - Created github.com/secretJod/mcp-sentinel (public, with topics). The first push was rejected because the gh token lacks the `workflow` scope; the owner needs to run `gh auth refresh -s workflow`.
 - 2026-11-28: pushed mcp-sentinel (using keychain credentials, since the gh token lacked the workflow scope). CI is green. Moved the example workflow to examples/ and released v0.1.0.
+
+## 2026-11-29: publishing and claim checks
+- Haystack #4271: someone else got there first (PR #4347 by another contributor, 11-27, and the issue is assigned). Our fix stays local; no duplicate PR.
+- PyRIT #4075 and #3929: both now assigned to their authors, who have open PRs (#4710/#4711, #4658).
+- Scrubbed the previous account's name and email, and the employer name, from the master repo history (filter-branch), then published it at github.com/secretJod/ai-security-oss.
+- Lesson: in this market, claim within hours of verifying, or find bugs ourselves and file them (that's how the merged work happened).

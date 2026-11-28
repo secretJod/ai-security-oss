@@ -25,4 +25,4 @@ Three unit tests in `tests/test_document_store_async.py`:
 The two warning tests fail without the fix. The full Qdrant unit suite passes (219), and ruff is clean.
 
 ## Review & outcome
-_pending: the claim comment and PR are not posted yet._
+Not submitted. Another contributor opened PR #4347 with the same fix on 2026-11-27, before we claimed the issue, so we did not open a duplicate. Lesson: claim the issue as soon as the fix is verified.
