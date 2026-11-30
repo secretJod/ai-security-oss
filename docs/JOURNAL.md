@@ -52,3 +52,12 @@
 
 ## 2026-11-29: kafka-python #3215
 - Scouted the Kafka/RabbitMQ Python clients by outside-merge rate and picked kafka-python. Found that an empty bootstrap entry becomes localhost:9092. Verified it, wrote a red/green test, full suite 2764 passing, and opened PR #3215 the same day.
+
+## 2026-12-01: llama.cpp CUDA baseline on Kaggle
+- Goal: C++/CUDA contribution. Mac has no NVIDIA GPU, so a Kaggle T4 notebook runs the builds
+  (token in `.env`, CLI in `.tools/kaggle-venv`).
+- Runs 1-3: no GPU/internet (phone not verified). 4-5: link failed on `CUDA::cuda_driver`;
+  fixed with `GGML_CUDA_NO_VMM=ON`. 6: bad `-o all` filter. 7: full suite.
+- Result: 22267/22267 CUDA tests pass at 779b413. No mismatch to fix, so no PR (llama.cpp bans
+  low-value PRs). Next: edge-case shape sweep / kernel reading. See contributions/llama.cpp/BASELINE.md.
+- Local outputs deleted after each run; only small logs were ever downloaded.
