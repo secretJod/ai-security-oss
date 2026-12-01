@@ -34,3 +34,5 @@ The owner widened the scope beyond AI security to include AI/LLM software engine
 2. Find our own bugs by reading code (the method that got 3 merges): inspect_ai, huggingface_hub, haystack-core-integrations. Claim or file the same day.
 3. mcp-sentinel v0.2: catch split-field instructions; a `discover` command that reads Claude/Cursor configs.
 
+
+- lumen (C++/CUDA, own project): one part per day per docs/ROADMAP.md in the lumen repo; update lumen/docs/DEVLOG.md daily. Day 1 done 2026-12-01; next: day 2 CPU kernels.

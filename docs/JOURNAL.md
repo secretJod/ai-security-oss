@@ -61,3 +61,13 @@
 - Result: 22267/22267 CUDA tests pass at 779b413. No mismatch to fix, so no PR (llama.cpp bans
   low-value PRs). Next: edge-case shape sweep / kernel reading. See contributions/llama.cpp/BASELINE.md.
 - Local outputs deleted after each run; only small logs were ever downloaded.
+
+## 2026-12-01: lumen day 1 (C++ project)
+- User wants C++/CUDA on the profile, built **one part per day with daily docs**, not all at once.
+- Started `lumen` (github.com/secretJod/lumen): LLM inference engine in C++20 with CPU + CUDA backends.
+- Day 1 = foundation: Config, MappedFile, View/Buffer/Backend interface, ThreadPool, CMake, 20 GoogleTest
+  tests (pass under ASan+UBSan, -Werror), CI on Linux GCC / macOS Clang / sanitizers, all green.
+- macos-14 runner jobs were cancelled before starting; switched to macos-latest.
+- Drafts for later days (CPU backend, model, tokenizer, sampler, generate) wait in `.run/lumen-drafts/`
+  and get reviewed/tested on their day. Kaggle T4 is used for the CUDA days.
+- llama.cpp: CUDA suite all-pass at 779b413 and the typical-sampler NaN bug already has PR #30124, so no PR.

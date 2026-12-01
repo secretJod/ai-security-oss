@@ -34,3 +34,5 @@ contributions/
 docs/STORY.md                    the full narrative of how this was built
 docs/PLAN.md · docs/JOURNAL.md   current queue and dated work log
 ```
+
+- **[lumen](https://github.com/secretJod/lumen)**: LLM inference engine in modern C++20 with a CUDA backend, built one tested part per day.
