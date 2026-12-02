@@ -78,3 +78,10 @@
 - Day 3: zero-copy checkpoint loader + Transformer forward pass with KV cache; every logit matches a
   double-precision reference model (MHA/GQA/MQA). Real stories15M greedy output: "Once upon a time,
   there was a little girl named Lily...". 43 tests, ASan/UBSan clean.
+
+## 2026-12-02: RAG lead search (3 agents) + RocketRide scoping
+- GitHub, web and Reddit/X agents searched for real RAG needs. Reddit/X blocked automated reads.
+- Best lead: RocketRide #2727 (AskAI on docs, ~19.9k stars, unclaimed). Drafted the scoping note in
+  contributions/rocketride/01-askai-docs/SCOPING.md for the owner to post.
+- SAcommunity: already has a volunteer-built chatbot (paused, owner plans to resume); data is not a public
+  download and robots.txt sets Crawl-delay 10. So: contact first, don't scrape-and-build.
