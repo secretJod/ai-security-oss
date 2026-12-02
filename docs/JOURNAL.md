@@ -88,3 +88,11 @@
 - Posted the scoping note on RocketRide #2727 (comment 7353728200), at the owner's request.
 - Emailed support@sacommunity.org from the owner's Gmail offering volunteer help to restart their
   paused chatbot (alongside their existing volunteer, data used only as they approve).
+
+## 2026-12-02: messaging/system-design lead + aiokafka design draft
+- Searched GitHub for Kafka/RabbitMQ/optimisation requests. Claimed or skipped: FastStream #3240 (author
+  fixing upstream), Strimzi bridge #1198 (author writing proposal), Strimzi #1138 and Mainflux #1147
+  (assigned), RabbitMQ hits were tiny personal repos.
+- Pick: aiokafka #1126 CooperativeStickyAssignor (KIP-429), unclaimed, maintainer active.
+- Read the coordinator: eager-only, Assignment rebuilt each rebalance, protocol metadata v0. Drafted a
+  4-PR design in contributions/aiokafka/01-cooperative-sticky/DESIGN.md. Not posted yet.
