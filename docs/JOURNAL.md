@@ -85,3 +85,6 @@
   contributions/rocketride/01-askai-docs/SCOPING.md for the owner to post.
 - SAcommunity: already has a volunteer-built chatbot (paused, owner plans to resume); data is not a public
   download and robots.txt sets Crawl-delay 10. So: contact first, don't scrape-and-build.
+- Posted the scoping note on RocketRide #2727 (comment 7353728200), at the owner's request.
+- Emailed support@sacommunity.org from the owner's Gmail offering volunteer help to restart their
+  paused chatbot (alongside their existing volunteer, data used only as they approve).
