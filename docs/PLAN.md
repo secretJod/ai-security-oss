@@ -35,4 +35,4 @@ The owner widened the scope beyond AI security to include AI/LLM software engine
 3. mcp-sentinel v0.2: catch split-field instructions; a `discover` command that reads Claude/Cursor configs.
 
 
-- lumen (C++/CUDA, own project): one part per day per docs/ROADMAP.md in the lumen repo; update lumen/docs/DEVLOG.md daily. Day 1 done 2026-12-01; next: day 2 CPU kernels.
+- lumen (C++/CUDA, own project): one part per day per docs/ROADMAP.md in the lumen repo; update lumen/docs/DEVLOG.md daily. Days 1-3 done (2026-12-02); next: day 4 tokenizer.

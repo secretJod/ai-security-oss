@@ -71,3 +71,10 @@
 - Drafts for later days (CPU backend, model, tokenizer, sampler, generate) wait in `.run/lumen-drafts/`
   and get reviewed/tested on their day. Kaggle T4 is used for the CUDA days.
 - llama.cpp: CUDA suite all-pass at 779b413 and the typical-sampler NaN bug already has PR #30124, so no PR.
+
+## 2026-12-02: lumen days 2 and 3
+- Day 2: CPU backend (matmul, RMSNorm, RoPE, GQA attention, SwiGLU) + make_backend; tests vs an
+  independent double-precision reference. Found and fixed: attention didn't reject pos >= seq_len.
+- Day 3: zero-copy checkpoint loader + Transformer forward pass with KV cache; every logit matches a
+  double-precision reference model (MHA/GQA/MQA). Real stories15M greedy output: "Once upon a time,
+  there was a little girl named Lily...". 43 tests, ASan/UBSan clean.
