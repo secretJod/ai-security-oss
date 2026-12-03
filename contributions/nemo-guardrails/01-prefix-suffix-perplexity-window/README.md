@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Upstream | https://github.com/NVIDIA-NeMo/Guardrails |
-| Issue | draft in `ISSUE.md`; **owner posts by hand** (repo policy) |
+| Issue | https://github.com/NVIDIA-NeMo/Guardrails/issues/2679 (opened by owner 2026-12-03) |
 | PR | after a maintainer assigns the issue |
 | Area | `nemoguardrails/library/jailbreak_detection/heuristics/checks.py` |
 

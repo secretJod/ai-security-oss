@@ -102,3 +102,4 @@
 - Checked mail and GitHub: no replies yet on RocketRide #2727, kafka-python #3215 or the SAcommunity email. aiokafka #1126 draft still unposted.
 - NeMo Guardrails real-model repro on Kaggle (gpt2-large): the old window misses the last word (19.8 vs 136.4 suffix ppl for end-gibberish), but no verdict flips at the 1845.65 threshold. Issue draft to be framed as a correctness bug. Accepted the suraj-78/CartSplit invite.
 - NeMo upstream jailbreak tests on Kaggle: 79 passed before, 80 passed with the fix (incl. new test). No regressions.
+- NeMo issue #2679 opened by owner (title needs fixing: posted as "bug:"). Waiting for assignment before PR.

@@ -13,4 +13,4 @@
 ## Contributions
 | # | Title | Issue | PR | Status |
 |---|---|---|---|---|
-| 01 | Prefix/suffix perplexity never scores last word | owner to post by hand | — | fix ready locally |
+| 01 | Prefix/suffix perplexity never scores last word | #2679 | — | issue opened 2026-12-03, waiting for triage/assignment |
