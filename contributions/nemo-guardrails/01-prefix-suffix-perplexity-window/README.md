@@ -44,3 +44,8 @@ Suffix-window perplexity, old `[-20:-1]` vs fixed `[-20:]` (threshold 1845.65), 
 
 The bug is real (a last-word attack is invisible to the old window: 19.8 is the same as clean text), but at the
 default threshold no verdict flips in these cases. Frame the issue as a correctness bug, not a proven bypass.
+
+## 8. Upstream test suite on Kaggle (real torch/transformers, NeMo test + test_integration groups)
+`tests/test_jailbreak_heuristics.py`, `test_jailbreak_request.py`, `test_jailbreak_actions.py`:
+- develop 5112cf1: 79 passed, 2 deselected
+- with fix: 80 passed (79 + the new regression test), 2 deselected. No regressions.
