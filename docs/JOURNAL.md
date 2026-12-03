@@ -96,3 +96,7 @@
 - Pick: aiokafka #1126 CooperativeStickyAssignor (KIP-429), unclaimed, maintainer active.
 - Read the coordinator: eager-only, Assignment rebuilt each rebalance, protocol metadata v0. Drafted a
   4-PR design in contributions/aiokafka/01-cooperative-sticky/DESIGN.md. Not posted yet.
+
+## 2026-12-03 — lumen day 4; inbox/GitHub check
+- lumen Day 4 (BPE tokenizer) done by a subagent: commit ae75ce5, 53 tests, CI green on all 3 jobs. Real tokenizer matches llama2.c ids for "Once upon a time". Fixed draft bugs: UTF-8 grouping, missing byte tokens, header validation.
+- Checked mail and GitHub: no replies yet on RocketRide #2727, kafka-python #3215 or the SAcommunity email. aiokafka #1126 draft still unposted.
